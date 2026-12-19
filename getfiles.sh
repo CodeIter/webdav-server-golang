@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# getfiles.sh
+
 # This script lists and concatenates the contents of selected files
 # in the current directory and its subdirectories, excluding certain
 # directories.
@@ -7,16 +7,20 @@
 # or summarization.
 
 echo "Files: ${@}"
+echo
 
 {
-    tree --gitignore -I 'node_modules|.git|vendor|target'
+tree -a -I .git --gitignore
+echo
+for f in "${@}" ; do
+  if [[ -f "$f" ]] ; then
+    echo "================================================================================"
+    echo "File: $f"
+    echo "================================================================================"
+    cat -n "$f"
+    echo
+    echo "================================================================================"
+  fi
+done
+} | tee getfiles.txt
 
-    for file in "${@}" ; do
-        echo "=================================================================="
-        echo File: "$file"
-        echo "=================================================================="
-        cat -n "$file"
-        echo "=================================================================="
-    done
-
-} | tee "getfiles.txt"
